@@ -1,0 +1,26 @@
+# Robots.txt for SURXTECH (https://www.surxtech.com)
+# Production-ready indexing rules for search engine crawlers
+
+User-agent: Googlebot
+Allow: /
+Allow: /dist/
+Allow: /public/
+Allow: /*.js$
+Allow: /*.css$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.svg$
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /private
+Disallow: /api/
+Disallow: /*?*contact=open
+
+# Crawl Delay
+Crawl-delay: 1
+
+# Host and Canonical Sitemap Reference
+Host: https://www.surxtech.com
+Sitemap: https://www.surxtech.com/sitemap.xml
