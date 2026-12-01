@@ -1,12 +1,11 @@
 "use client"
 
-import FuelplateRecipesTemplate from "@/components/ui/fuelplate-recipes-template"
+import SurxtechLandingPage from "@/components/ui/surxtech-landing-page"
 
-// Same template, rebranded for a strength audience: clay palette, a barbell
-// hero, a higher calorie target and its own copy.
-export default function DemoLifters() {
+// Rebranded demo showcase for strength training audiences (Ironleaf): clay palette
+export default function IronleafLiftersDemo() {
   return (
-    <FuelplateRecipesTemplate
+    <SurxtechLandingPage
       brand="Ironleaf"
       tagline="Strength-first meals, macro-matched."
       palette="clay"

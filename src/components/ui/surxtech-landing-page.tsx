@@ -1,28 +1,18 @@
 "use client"
 
-// Fuelplate Recipes Template: a landing page for a meal-planning app built for
-// athletes. Warm paper background, light editorial serif, sage pills, real food
-// photography, and a phone that actually works.
+// SURXTECH Landing Page: full-featured web platform for SURXTECH — an IT and
+// software development startup in Nilakottai, Dindigul, Tamil Nadu.
 //
-// - Hero: a full-bleed photo that folds into a rounded card as you scroll, a
-//   headline that rises word by word, and a floating "today's plate" widget.
-// - Features: three hand-drawn SVG illustrations (sneaker, beet, salmon).
-// - Planner: a pinned scene. Scrolling walks the tabs (plan your week, grocery
-//   list, swap recipes) and morphs the phone between three working screens.
-// - Showcase: a coverflow of dishes you can drag, swipe, click or arrow through,
-//   with a heart that saves to the nav.
-// - Bento: live recipe search with filters, a nutrient marquee, diet toggles
-//   that count matching recipes, and testimonials.
-// - Cook: a step-by-step cooking mode with a real timer, a servings stepper
-//   that rescales the ingredients, and a metric / imperial switch.
-// - Categories, resources (filterable), a scroll-scrubbed call to action and
-//   a footer.
+// - Hero: full-bleed cosmic backdrop with GSAP ScrollTrigger framing, word-by-word
+//   animated headline, and a floating active-deployment metric card.
+// - About & Dual Solutions: company overview passport card, enterprise business
+//   services vs college student project guidance, vision & mission pillars.
+// - Services Showcase: interactive draggable coverflow of core IT capabilities.
+// - Student Internships: 4 hands-on engineering tracks with live capstone projects.
+// - Enterprise Solutions: custom business apps, CRM/ERP systems, mobile & e-commerce.
+// - Capabilities, Brand Manifesto, FAQ Accordion, CTA, Footer, and WhatsApp Inquiry Modal.
 //
-// Motion is GSAP with ScrollTrigger. Under prefers-reduced-motion nothing is
-// hidden, pinned or scrubbed: the page is simply there.
-//
-// The default photographs are from Unsplash (Unsplash License), served by its
-// CDN at the width each slot needs. Every picture and every string is a prop.
+// Motion uses GSAP + ScrollTrigger, respecting prefers-reduced-motion automatically.
 import * as React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -1817,7 +1807,7 @@ const DownloadSheet = ContactSheet
 
 /* ---------- the page ---------- */
 
-export default function FuelplateRecipesTemplate({
+export default function SurxtechLandingPage({
   brand = "SURXTECH",
   tagline = "Creative Design. Powerful Code. Smart Apps.",
   nav = [{ label: "About", href: "#about" }, { label: "Service", href: "#service" }, { label: "Project", href: "#project" }, { label: "Internship", href: "#internship" }, { label: "FAQ", href: "#faq" }, { label: "Contact", href: "#contact" }],

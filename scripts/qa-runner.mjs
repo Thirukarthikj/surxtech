@@ -19,7 +19,7 @@ function assert(condition, testId, description, details = "") {
   }
 }
 
-const templatePath = path.resolve("src/components/ui/fuelplate-recipes-template.tsx");
+const templatePath = path.resolve("src/components/ui/surxtech-landing-page.tsx");
 const templateContent = fs.readFileSync(templatePath, "utf-8");
 
 // TC-01: Navigation Anchor Mapping
@@ -278,8 +278,8 @@ if (faqSchema && Array.isArray(faqSchema.mainEntity)) {
 
 // TC-13: Template Component Mirror Synchronization
 console.log("\n--- TEST GROUP 13: Component Mirror Synchronization ---");
-const mirrorPath = path.resolve("fuelplate-recipes-template/components/fuelplate-recipes-template/fuelplate-recipes-template.tsx");
-assert(fs.existsSync(mirrorPath), "TC-SYNC-01", "Mirror template exists at fuelplate-recipes-template/");
+const mirrorPath = path.resolve("surxtech-landing-template/components/surxtech-landing-page/surxtech-landing-page.tsx");
+assert(fs.existsSync(mirrorPath), "TC-SYNC-01", "Mirror template exists at surxtech-landing-template/");
 const mirrorContent = fs.readFileSync(mirrorPath, "utf-8");
 assert(mirrorContent.length === templateContent.length, "TC-SYNC-02", `Template and mirror file sizes are synchronized (${templateContent.length} bytes)`);
 

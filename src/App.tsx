@@ -1,5 +1,5 @@
 import React from 'react'
-import FuelplateRecipesTemplate from './components/ui/fuelplate-recipes-template'
+import SurxtechLandingPage from './components/ui/surxtech-landing-page'
 
 export default function App() {
   return (
@@ -93,8 +93,8 @@ export default function App() {
         }
       `}</style>
 
-      <FuelplateRecipesTemplate
-        key="fuelplate"
+      <SurxtechLandingPage
+        key="surxtech"
         brand="SURXTECH"
         tagline="Creative Design. Powerful Code. Smart Apps."
         palette={{ accent: "#7c3aed", soft: "#ede9fe", ink: "#0f172a" }}
