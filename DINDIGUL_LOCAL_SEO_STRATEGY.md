@@ -1,7 +1,7 @@
 # SPECIAL LOCAL SEO STRATEGY & GBP AUDIT PLAYBOOK — SURXTECH DINDIGUL
 
 **Website:** [https://www.surxtech.com](https://www.surxtech.com)  
-**Dedicated Landing Page:** [https://www.surxtech.com/it-company-in-dindigul](https://www.surxtech.com/it-company-in-dindigul)  
+**Primary Landing Page:** [https://www.surxtech.com/](https://www.surxtech.com/)  
 **Primary Target Query:** *"IT Company in Dindigul"*  
 **Secondary Target Queries:**  
 - *Best IT Company in Dindigul*  
@@ -57,8 +57,8 @@ SURXTECH is an independent IT startup and software development company based in 
 
 ### 1.5 Website URL & UTM Attribution
 - Point the primary website link in GBP directly to:  
-  `https://www.surxtech.com/it-company-in-dindigul?utm_source=gbp&utm_medium=organic&utm_campaign=dindigul_local_pack`
-- This ensures maximum topical relevance between the search query *"IT Company in Dindigul"* and the landing page content.
+  `https://www.surxtech.com/?utm_source=gbp&utm_medium=organic&utm_campaign=dindigul_local_pack`
+- This ensures maximum topical relevance between the search query *"IT Company in Dindigul"* and the homepage content.
 
 ### 1.6 Business Hours
 - **Monday – Saturday:** 9:00 AM – 7:00 PM IST
@@ -113,7 +113,7 @@ Dindigul has prominent colleges with computer science departments:
 |---|---|---|
 | **Google Business Profile Completeness** | High (32%) | Primary category set to *Software Company*, 100% profile fields filled, services cataloged. |
 | **Reviews & Ratings** | High (20%) | Implement systematic customer review program (request reviews upon project completion via short link). |
-| **On-Page Local Signals** | Medium-High (18%) | Pre-rendered `/it-company-in-dindigul` with NAP, LocalBusiness JSON-LD, geo-coordinates (`10.1600, 77.8600`). |
+| **On-Page Local Signals** | Medium-High (18%) | Pre-rendered `/` semantic HTML with NAP, LocalBusiness JSON-LD, geo-coordinates (`10.1600, 77.8600`). |
 | **Local Citations & NAP** | Medium (15%) | IndiaMART, Justdial, LinkedIn, GitHub citations with identical NAP. |
 | **Behavioral Signals (CTR, Calls)** | Medium (15%) | Click-to-call phone button, instant WhatsApp chat, clear service badges. |
 
@@ -140,7 +140,7 @@ Most entities appearing for *"IT Company in Dindigul"* fall into three categorie
 ### 5.1 Organic Web Tracking (Google Search Console)
 Filter by:
 - **Query:** `IT Company in Dindigul`, `Software Company in Dindigul`, `Web Development Company in Dindigul`.
-- **Target Landing Page:** `https://www.surxtech.com/it-company-in-dindigul`.
+- **Target Landing Page:** `https://www.surxtech.com/`.
 - **Metrics to Track:**
   - Impressions (Monthly growth target: +35%)
   - Average Position (Target: Top 3 for Dindigul-qualified queries)
@@ -157,4 +157,4 @@ Filter by:
 ### 5.3 Conversion Attribution
 - WhatsApp Inquiries via `https://wa.me/919342553805` with pre-filled local query text.
 - Direct phone calls to `+91 93425 53805`.
-- Website inquiry form completions on `/it-company-in-dindigul`.
+- Website contact modal form submissions routed directly to WhatsApp on `https://www.surxtech.com/`.
