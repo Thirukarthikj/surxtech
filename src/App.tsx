@@ -115,7 +115,6 @@ export default function App() {
           { label: "Service", href: "#service" },
           { label: "Project", href: "#project" },
           { label: "Internship", href: "#internship" },
-          { label: "FAQ", href: "#faq" },
           { label: "Contact", href: "#contact" },
         ]}
         hero={{
