@@ -9,14 +9,6 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  build: {
-    rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, 'index.html'),
-        dindigul: path.resolve(__dirname, 'it-company-in-dindigul.html'),
-      },
-    },
-  },
   server: {
     port: 3000,
     host: true

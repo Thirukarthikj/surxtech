@@ -279,7 +279,7 @@ const DEFAULT_FONT = "https://fonts.googleapis.com/css2?family=Instrument+Serif:
 function resolvePalette(p: string | FptPalette | undefined): FptPalette {
   if (p && typeof p === "object") return { ink: "#1b1d18", ...p }
   const table = PALETTES as { [k: string]: FptPalette }
-  return table[p || "sage"] || PALETTES.sage
+  return table[typeof p === "string" && p ? p : "sage"] || PALETTES.sage
 }
 
 /** Unsplash URLs sized for the slot; any other URL passes through. */
@@ -770,7 +770,7 @@ const FPT_CSS = `
 .fpt-foot-bot div{display:flex;gap:14px;align-items:center}
 .fpt-foot-word{font-family:var(--fpt-serif);font-size:clamp(64px,15vw,200px);line-height:.8;letter-spacing:-.04em;margin-top:clamp(28px,5vw,60px);color:color-mix(in srgb,var(--fpt-ink) 9%,transparent);user-select:none;white-space:nowrap;overflow:hidden}
 /* download sheet */
-.fpt-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(12,12,8,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpt-fade .3s ease}
+.fpt-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:rgba(12,12,8,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpt-fade .3s ease}
 @keyframes fpt-fade{from{opacity:0}}
 .fpt-dialog{position:relative;width:min(400px,100%);border-radius:28px;background:var(--fpt-bg);color:var(--fpt-ink);padding:26px;display:grid;gap:14px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:fpt-rise .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes fpt-rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
@@ -928,13 +928,13 @@ function Words({ text }: { text: string }) {
                   style={
                     w.toUpperCase() === "SURXTECH"
                       ? {
-                          color: "#ffffff",
-                          fontWeight: 800,
-                          letterSpacing: "0.04em",
-                          display: "inline-block",
-                          textShadow:
-                            "0 0 30px #ffffff, 0 0 60px rgba(192, 132, 252, 0.95), 0 4px 20px rgba(0, 0, 0, 0.95)",
-                        }
+                        color: "#ffffff",
+                        fontWeight: 800,
+                        letterSpacing: "0.04em",
+                        display: "inline-block",
+                        textShadow:
+                          "0 0 30px #ffffff, 0 0 60px rgba(192, 132, 252, 0.95), 0 4px 20px rgba(0, 0, 0, 0.95)",
+                      }
                       : undefined
                   }
                 >
@@ -1519,6 +1519,12 @@ function ContactSheet({
   const [name, setName] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [phone, setPhone] = React.useState("")
+  const [message, setMessage] = React.useState("")
+  const [submitted, setSubmitted] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState("")
+  const [waLink, setWaLink] = React.useState("")
+  const boxRef = React.useRef<HTMLDivElement>(null)
   const baseServices = [
     "Business Application Development",
     "CRM & ERP Systems",
@@ -1547,7 +1553,7 @@ function ContactSheet({
   React.useEffect(() => {
     const back = document.activeElement as HTMLElement | null
     const box = boxRef.current
-    const first = box && (box.querySelector("a,button,input,textarea") as HTMLElement | null)
+    const first = box && (box.querySelector("input,textarea,button,a") as HTMLElement | null)
     if (first) first.focus()
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
@@ -1617,7 +1623,7 @@ function ContactSheet({
           <div style={{ padding: "24px 0", textAlign: "center", display: "grid", gap: 14 }}>
             <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#25D366", color: "#fff", display: "grid", placeItems: "center", margin: "0 auto", boxShadow: "0 10px 25px -5px rgba(37, 211, 102, 0.45)" }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.585 1.761.884 2.791.884h.005c3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.77-5.764-5.77zm6.989 5.765c-.001 3.855-3.138 6.992-6.992 6.992-1.22 0-2.387-.317-3.414-.903l-4.614 1.21 1.232-4.496c-.672-1.074-1.026-2.316-1.026-3.799 0-3.855 3.137-6.993 6.991-6.993 3.855.001 6.992 3.139 6.992 6.993zm-4.321 2.274c-.183-.092-1.082-.534-1.25-.595-.168-.061-.29-.092-.412.092-.122.183-.473.595-.58.717-.107.122-.214.137-.397.046-.183-.092-.772-.285-1.47-.907-.544-.485-.912-1.084-1.019-1.267-.107-.183-.011-.282.08-.373.082-.082.183-.214.275-.32.092-.107.122-.183.183-.305.061-.122.03-.229-.015-.32-.046-.092-.412-.992-.565-1.359-.148-.358-.299-.309-.412-.315l-.351-.006c-.122 0-.32.046-.488.229-.168.183-.641.626-.641 1.527 0 .901.656 1.771.748 1.893.092.122 1.29 1.97 3.125 2.76.437.188.777.3 1.043.385.439.14.838.12 1.154.073.352-.053 1.082-.442 1.235-.869.153-.427.153-.793.107-.87-.046-.076-.168-.122-.351-.214z"/>
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.585 1.761.884 2.791.884h.005c3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.77-5.764-5.77zm6.989 5.765c-.001 3.855-3.138 6.992-6.992 6.992-1.22 0-2.387-.317-3.414-.903l-4.614 1.21 1.232-4.496c-.672-1.074-1.026-2.316-1.026-3.799 0-3.855 3.137-6.993 6.991-6.993 3.855.001 6.992 3.139 6.992 6.993zm-4.321 2.274c-.183-.092-1.082-.534-1.25-.595-.168-.061-.29-.092-.412.092-.122.183-.473.595-.58.717-.107.122-.214.137-.397.046-.183-.092-.772-.285-1.47-.907-.544-.485-.912-1.084-1.019-1.267-.107-.183-.011-.282.08-.373.082-.082.183-.214.275-.32.092-.107.122-.183.183-.305.061-.122.03-.229-.015-.32-.046-.092-.412-.992-.565-1.359-.148-.358-.299-.309-.412-.315l-.351-.006c-.122 0-.32.046-.488.229-.168.183-.641.626-.641 1.527 0 .901.656 1.771.748 1.893.092.122 1.29 1.97 3.125 2.76.437.188.777.3 1.043.385.439.14.838.12 1.154.073.352-.053 1.082-.442 1.235-.869.153-.427.153-.793.107-.87-.046-.076-.168-.122-.351-.214z" />
               </svg>
             </div>
             <h3 style={{ fontSize: 24, margin: 0 }}>Opening WhatsApp...</h3>
@@ -1762,7 +1768,7 @@ function ContactSheet({
                   {busy ? "Opening WhatsApp..." : (
                     <>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.585 1.761.884 2.791.884h.005c3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.77-5.764-5.77zm6.989 5.765c-.001 3.855-3.138 6.992-6.992 6.992-1.22 0-2.387-.317-3.414-.903l-4.614 1.21 1.232-4.496c-.672-1.074-1.026-2.316-1.026-3.799 0-3.855 3.137-6.993 6.991-6.993 3.855.001 6.992 3.139 6.992 6.993zm-4.321 2.274c-.183-.092-1.082-.534-1.25-.595-.168-.061-.29-.092-.412.092-.122.183-.473.595-.58.717-.107.122-.214.137-.397.046-.183-.092-.772-.285-1.47-.907-.544-.485-.912-1.084-1.019-1.267-.107-.183-.011-.282.08-.373.082-.082.183-.214.275-.32.092-.107.122-.183.183-.305.061-.122.03-.229-.015-.32-.046-.092-.412-.992-.565-1.359-.148-.358-.299-.309-.412-.315l-.351-.006c-.122 0-.32.046-.488.229-.168.183-.641.626-.641 1.527 0 .901.656 1.771.748 1.893.092.122 1.29 1.97 3.125 2.76.437.188.777.3 1.043.385.439.14.838.12 1.154.073.352-.053 1.082-.442 1.235-.869.153-.427.153-.793.107-.87-.046-.076-.168-.122-.351-.214z"/>
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.585 1.761.884 2.791.884h.005c3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.77-5.764-5.77zm6.989 5.765c-.001 3.855-3.138 6.992-6.992 6.992-1.22 0-2.387-.317-3.414-.903l-4.614 1.21 1.232-4.496c-.672-1.074-1.026-2.316-1.026-3.799 0-3.855 3.137-6.993 6.991-6.993 3.855.001 6.992 3.139 6.992 6.993zm-4.321 2.274c-.183-.092-1.082-.534-1.25-.595-.168-.061-.29-.092-.412.092-.122.183-.473.595-.58.717-.107.122-.214.137-.397.046-.183-.092-.772-.285-1.47-.907-.544-.485-.912-1.084-1.019-1.267-.107-.183-.011-.282.08-.373.082-.082.183-.214.275-.32.092-.107.122-.183.183-.305.061-.122.03-.229-.015-.32-.046-.092-.412-.992-.565-1.359-.148-.358-.299-.309-.412-.315l-.351-.006c-.122 0-.32.046-.488.229-.168.183-.641.626-.641 1.527 0 .901.656 1.771.748 1.893.092.122 1.29 1.97 3.125 2.76.437.188.777.3 1.043.385.439.14.838.12 1.154.073.352-.053 1.082-.442 1.235-.869.153-.427.153-.793.107-.87-.046-.076-.168-.122-.351-.214z" />
                       </svg>
                       <span>Send Message</span>
                     </>
@@ -1853,9 +1859,9 @@ export default function FuelplateRecipesTemplate({
   const dietMatches = withTags(dishes, diets)
   const articles = resources ? resources.items.filter((a) => !kind || a.kind === kind).slice(0, 4) : []
 
-  const [contactService, setContactService] = React.useState("Student Internship")
+  const [contactService, setContactService] = React.useState("Business Application Development")
   const openContact = (srv?: string) => {
-    if (srv && typeof srv === "string") setContactService(srv)
+    setContactService(srv && typeof srv === "string" ? srv : "Business Application Development")
     setMenu(false)
     if (onDownload) onDownload()
     setSheet(true)
@@ -2168,7 +2174,7 @@ export default function FuelplateRecipesTemplate({
             <button className="fpt-iconbtn" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setDark(!dark)}>
               <Icon name={dark ? "sun" : "moon"} size={17} />
             </button>
-            <button className="fpt-btn fpt-btn-accent" onClick={openContact}>
+            <button className="fpt-btn fpt-btn-accent" onClick={() => openContact()}>
               <span className="fpt-dot" style={{ background: pal.soft }} /> {hero ? hero.cta : "Contact Us"}
             </button>
             <button className="fpt-iconbtn fpt-menu-btn" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
@@ -2181,7 +2187,7 @@ export default function FuelplateRecipesTemplate({
             {nav.map((l) => (
               <a key={l.label} role="menuitem" href={l.href || "#"} onClick={(e) => (scrollTo(l.href) || !l.href) && e.preventDefault()}>{l.label}</a>
             ))}
-            <button role="menuitem" onClick={openContact} style={{ color: "var(--fpt-accent)", fontWeight: 600 }}>Contact Us</button>
+            <button role="menuitem" onClick={() => openContact()} style={{ color: "var(--fpt-accent)", fontWeight: 600 }}>Contact Us</button>
           </div>
         )}
       </div>
@@ -2294,7 +2300,7 @@ export default function FuelplateRecipesTemplate({
                   For Businesses →
                 </button>
                 <button
-                  onClick={() => openContact("Student Projects")}
+                  onClick={() => openContact("Student Projects & Guidance")}
                   className="fpt-btn"
                   style={{
                     padding: "12px 24px",
@@ -2531,7 +2537,7 @@ export default function FuelplateRecipesTemplate({
 
                 <div style={{ marginTop: "auto", paddingTop: 16, borderTop: "1px solid var(--fpt-line)" }}>
                   <button
-                    onClick={() => openContact("Student Projects")}
+                    onClick={() => openContact("Student Projects & Guidance")}
                     className="fpt-btn fpt-btn-accent"
                     style={{ width: "100%", justifyContent: "center", borderRadius: 12 }}
                   >
@@ -3508,7 +3514,7 @@ export default function FuelplateRecipesTemplate({
                 Nilakottai, Dindigul
               </span>
             </div>
-            <button className="fpt-btn fpt-btn-accent" style={{ position: "relative" }} onClick={openContact}>
+            <button className="fpt-btn fpt-btn-accent" style={{ position: "relative" }} onClick={() => openContact()}>
               <span className="fpt-dot" style={{ background: pal.soft }} /> {cta.button}
             </button>
           </section>
@@ -3578,7 +3584,7 @@ export default function FuelplateRecipesTemplate({
       >
         <span className="fpt-wa-tooltip">Chat with us on WhatsApp</span>
         <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff">
-          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.45c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.2-.18-.45-.3z"/>
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.45c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.2-.18-.45-.3z" />
         </svg>
       </a>
     </div>

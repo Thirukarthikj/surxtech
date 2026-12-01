@@ -1,19 +1,7 @@
 import React from 'react'
 import FuelplateRecipesTemplate from './components/ui/fuelplate-recipes-template'
-import DindigulLocalPage from './components/DindigulLocalPage'
 
 export default function App() {
-  const isDindigul = typeof window !== 'undefined' && (
-    window.location.pathname === '/it-company-in-dindigul' ||
-    window.location.pathname === '/it-company-in-dindigul/' ||
-    window.location.pathname.endsWith('/it-company-in-dindigul.html') ||
-    window.location.hash === '#/it-company-in-dindigul'
-  );
-
-  if (isDindigul) {
-    return <DindigulLocalPage />;
-  }
-
   return (
     <div style={{ position: 'relative', width: '100%', minHeight: '100vh' }}>
       {/* Permanent Crystal Clear Cosmic Background Styling */}
@@ -132,22 +120,6 @@ export default function App() {
         showcase={{
           title: "Innovative IT Services\nEngineered to Scale.",
           text: "From responsive web development to mobile apps and enterprise SaaS, discover the complete digital solutions we deliver.",
-        }}
-        footer={{
-          columns: [
-            { title: "Services", links: [{ label: "Web Development" }, { label: "Mobile Apps" }, { label: "Cloud & DevOps" }, { label: "UI/UX Design" }, { label: "Cybersecurity" }, { label: "Custom Software" }] },
-            { title: "Platforms", links: [{ label: "Web & SaaS" }, { label: "iOS & Android" }, { label: "AWS & Docker" }, { label: "AI & Machine Learning" }] },
-            {
-              title: "Contact", links: [
-                { label: "+91 93425 53805", href: "tel:9342553805" },
-                { label: "surxtech@gmail.com", href: "mailto:surxtech@gmail.com" },
-                { label: "Nilakottai, Dindigul", href: "#contact" },
-              ]
-            },
-            { title: "Company", links: [{ label: "About Us" }, { label: "IT Company in Dindigul", href: "/it-company-in-dindigul" }, { label: "Privacy Policy" }, { label: "Terms of Service" }] },
-          ],
-          social: [{ label: "LinkedIn" }, { label: "GitHub" }, { label: "Twitter / X" }],
-          note: "surxtech · Nilakottai, Dindigul · Call: +91 93425 53805 · surxtech@gmail.com",
         }}
       />
     </div>

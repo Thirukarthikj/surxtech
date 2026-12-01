@@ -279,7 +279,7 @@ const DEFAULT_FONT = "https://fonts.googleapis.com/css2?family=Instrument+Serif:
 function resolvePalette(p: string | FptPalette | undefined): FptPalette {
   if (p && typeof p === "object") return { ink: "#1b1d18", ...p }
   const table = PALETTES as { [k: string]: FptPalette }
-  return table[p || "sage"] || PALETTES.sage
+  return table[typeof p === "string" && p ? p : "sage"] || PALETTES.sage
 }
 
 /** Unsplash URLs sized for the slot; any other URL passes through. */
@@ -770,7 +770,7 @@ const FPT_CSS = `
 .fpt-foot-bot div{display:flex;gap:14px;align-items:center}
 .fpt-foot-word{font-family:var(--fpt-serif);font-size:clamp(64px,15vw,200px);line-height:.8;letter-spacing:-.04em;margin-top:clamp(28px,5vw,60px);color:color-mix(in srgb,var(--fpt-ink) 9%,transparent);user-select:none;white-space:nowrap;overflow:hidden}
 /* download sheet */
-.fpt-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(12,12,8,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpt-fade .3s ease}
+.fpt-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:rgba(12,12,8,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fpt-fade .3s ease}
 @keyframes fpt-fade{from{opacity:0}}
 .fpt-dialog{position:relative;width:min(400px,100%);border-radius:28px;background:var(--fpt-bg);color:var(--fpt-ink);padding:26px;display:grid;gap:14px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:fpt-rise .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes fpt-rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
@@ -1519,6 +1519,12 @@ function ContactSheet({
   const [name, setName] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [phone, setPhone] = React.useState("")
+  const [message, setMessage] = React.useState("")
+  const [submitted, setSubmitted] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState("")
+  const [waLink, setWaLink] = React.useState("")
+  const boxRef = React.useRef<HTMLDivElement>(null)
   const baseServices = [
     "Business Application Development",
     "CRM & ERP Systems",
@@ -1547,7 +1553,7 @@ function ContactSheet({
   React.useEffect(() => {
     const back = document.activeElement as HTMLElement | null
     const box = boxRef.current
-    const first = box && (box.querySelector("a,button,input,textarea") as HTMLElement | null)
+    const first = box && (box.querySelector("input,textarea,button,a") as HTMLElement | null)
     if (first) first.focus()
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
@@ -1853,9 +1859,9 @@ export default function FuelplateRecipesTemplate({
   const dietMatches = withTags(dishes, diets)
   const articles = resources ? resources.items.filter((a) => !kind || a.kind === kind).slice(0, 4) : []
 
-  const [contactService, setContactService] = React.useState("Student Internship")
+  const [contactService, setContactService] = React.useState("Business Application Development")
   const openContact = (srv?: string) => {
-    if (srv && typeof srv === "string") setContactService(srv)
+    setContactService(srv && typeof srv === "string" ? srv : "Business Application Development")
     setMenu(false)
     if (onDownload) onDownload()
     setSheet(true)
@@ -2168,7 +2174,7 @@ export default function FuelplateRecipesTemplate({
             <button className="fpt-iconbtn" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setDark(!dark)}>
               <Icon name={dark ? "sun" : "moon"} size={17} />
             </button>
-            <button className="fpt-btn fpt-btn-accent" onClick={openContact}>
+            <button className="fpt-btn fpt-btn-accent" onClick={() => openContact()}>
               <span className="fpt-dot" style={{ background: pal.soft }} /> {hero ? hero.cta : "Contact Us"}
             </button>
             <button className="fpt-iconbtn fpt-menu-btn" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
@@ -2181,7 +2187,7 @@ export default function FuelplateRecipesTemplate({
             {nav.map((l) => (
               <a key={l.label} role="menuitem" href={l.href || "#"} onClick={(e) => (scrollTo(l.href) || !l.href) && e.preventDefault()}>{l.label}</a>
             ))}
-            <button role="menuitem" onClick={openContact} style={{ color: "var(--fpt-accent)", fontWeight: 600 }}>Contact Us</button>
+            <button role="menuitem" onClick={() => openContact()} style={{ color: "var(--fpt-accent)", fontWeight: 600 }}>Contact Us</button>
           </div>
         )}
       </div>
@@ -2294,7 +2300,7 @@ export default function FuelplateRecipesTemplate({
                   For Businesses →
                 </button>
                 <button
-                  onClick={() => openContact("Student Projects")}
+                  onClick={() => openContact("Student Projects & Guidance")}
                   className="fpt-btn"
                   style={{
                     padding: "12px 24px",
@@ -2531,7 +2537,7 @@ export default function FuelplateRecipesTemplate({
 
                 <div style={{ marginTop: "auto", paddingTop: 16, borderTop: "1px solid var(--fpt-line)" }}>
                   <button
-                    onClick={() => openContact("Student Projects")}
+                    onClick={() => openContact("Student Projects & Guidance")}
                     className="fpt-btn fpt-btn-accent"
                     style={{ width: "100%", justifyContent: "center", borderRadius: 12 }}
                   >
@@ -3508,7 +3514,7 @@ export default function FuelplateRecipesTemplate({
                 Nilakottai, Dindigul
               </span>
             </div>
-            <button className="fpt-btn fpt-btn-accent" style={{ position: "relative" }} onClick={openContact}>
+            <button className="fpt-btn fpt-btn-accent" style={{ position: "relative" }} onClick={() => openContact()}>
               <span className="fpt-dot" style={{ background: pal.soft }} /> {cta.button}
             </button>
           </section>

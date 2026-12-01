@@ -1,9 +1,5 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/it-company-in-dindigul", "destination": "/it-company-in-dindigul.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
