@@ -184,14 +184,14 @@ const DEFAULT_RECIPE: FptRecipe = {
 }
 
 const DEFAULT_CATEGORIES: FptCategory[] = [
-  { name: "Website Development", count: 48, image: { src: "/cat-webdev.jpg?v=purple", alt: "Website Development", tone: "#7c3aed" } },
-  { name: "App Development", count: 35, image: { src: "/cat-appdev.jpg?v=purple", alt: "App Development", tone: "#7c3aed" } },
-  { name: "Business Applications", count: 24, image: { src: "/cat-webapp.jpg?v=purple", alt: "Business Applications", tone: "#7c3aed" } },
-  { name: "E-Commerce Stores", count: 26, image: { src: "/cat-ecommerce.jpg?v=purple", alt: "E-Commerce Stores", tone: "#7c3aed" } },
-  { name: "CRM & ERP Systems", count: 31, image: { src: "/cat-crm.jpg?v=purple", alt: "CRM & ERP Systems", tone: "#7c3aed" } },
-  { name: "UI/UX Product Design", count: 42, image: { src: "/cat-uiux.jpg?v=purple", alt: "UI/UX Design", tone: "#7c3aed" } },
-  { name: "Cloud & DevOps", count: 29, image: { src: "/cat-cloud.jpg?v=purple", alt: "Cloud Infrastructure", tone: "#7c3aed" } },
-  { name: "AI & Machine Learning", count: 31, image: { src: "/cat-ai.jpg?v=purple", alt: "Artificial Intelligence", tone: "#7c3aed" } },
+  { name: "Website Development", count: 48, href: "#service", image: { src: "/cat-webdev.jpg?v=purple", alt: "Website Development Services by SURXTECH in Dindigul, Tamil Nadu", tone: "#7c3aed" } },
+  { name: "App Development", count: 35, href: "#project", image: { src: "/cat-appdev.jpg?v=purple", alt: "Android & iOS Mobile App Development by SURXTECH", tone: "#7c3aed" } },
+  { name: "Business Applications", count: 24, href: "#project", image: { src: "/cat-webapp.jpg?v=purple", alt: "Custom Enterprise Business Applications & Web Portals", tone: "#7c3aed" } },
+  { name: "E-Commerce Stores", count: 26, href: "#project", image: { src: "/cat-ecommerce.jpg?v=purple", alt: "E-Commerce Website & Online Store Development by SURXTECH", tone: "#7c3aed" } },
+  { name: "CRM & ERP Systems", count: 31, href: "#project", image: { src: "/cat-crm.jpg?v=purple", alt: "Custom CRM & ERP Business Management Software", tone: "#7c3aed" } },
+  { name: "UI/UX Product Design", count: 42, href: "#service", image: { src: "/cat-uiux.jpg?v=purple", alt: "UI/UX Product Design & Interactive Figma Systems", tone: "#7c3aed" } },
+  { name: "Cloud & DevOps", count: 29, href: "#service", image: { src: "/cat-cloud.jpg?v=purple", alt: "Cloud Infrastructure & DevOps Architecture by SURXTECH", tone: "#7c3aed" } },
+  { name: "AI & Machine Learning", count: 31, href: "#service", image: { src: "/cat-ai.jpg?v=purple", alt: "Artificial Intelligence & Business Automation Solutions", tone: "#7c3aed" } },
 ]
 
 const DEFAULT_ARTICLES: FptArticle[] = [
@@ -250,19 +250,49 @@ const DEFAULT_GROCERIES = [
 
 const DEFAULT_FOOTER = {
   columns: [
-    { title: "Services", links: [{ label: "Web Development" }, { label: "Mobile Apps" }, { label: "Cloud & DevOps" }, { label: "UI/UX Design" }, { label: "Cybersecurity" }, { label: "Custom Software" }] },
-    { title: "Platforms", links: [{ label: "Web & SaaS" }, { label: "iOS & Android" }, { label: "AWS & Docker" }, { label: "AI & Machine Learning" }] },
     {
-      title: "Contact", links: [
-        { label: "+91 93425 53805", href: "tel:9342553805" },
+      title: "Services",
+      links: [
+        { label: "Web Development", href: "#service" },
+        { label: "Mobile Apps", href: "#project" },
+        { label: "Cloud & DevOps", href: "#internship" },
+        { label: "UI/UX Design", href: "#service" },
+        { label: "CRM & ERP Software", href: "#project" },
+        { label: "Custom Software", href: "#project" },
+      ],
+    },
+    {
+      title: "Platforms",
+      links: [
+        { label: "Web & SaaS", href: "#project" },
+        { label: "iOS & Android", href: "#project" },
+        { label: "Student Internships", href: "#internship" },
+        { label: "AI & Machine Learning", href: "#service" },
+      ],
+    },
+    {
+      title: "Contact",
+      links: [
+        { label: "+91 93425 53805", href: "tel:+919342553805" },
         { label: "surxtech@gmail.com", href: "mailto:surxtech@gmail.com" },
         { label: "Nilakottai, Dindigul", href: "#contact" },
-      ]
+      ],
     },
-    { title: "Company", links: [{ label: "About Us" }, { label: "Privacy Policy" }, { label: "Terms of Service" }] },
+    {
+      title: "Company",
+      links: [
+        { label: "About SURXTECH", href: "#about" },
+        { label: "FAQ", href: "#faq" },
+        { label: "Contact Us", href: "#contact" },
+      ],
+    },
   ],
-  social: [{ label: "LinkedIn" }, { label: "GitHub" }, { label: "Twitter / X" }],
-  note: "surxtech · Nilakottai, Dindigul · Call: +91 93425 53805 · surxtech@gmail.com",
+  social: [
+    { label: "Instagram", href: "https://instagram.com/surxtech" },
+    { label: "GitHub", href: "https://github.com/Thirukarthikj" },
+    { label: "WhatsApp", href: "https://wa.me/919342553805" },
+  ],
+  note: "SURXTECH · Main Road, Nilakottai, Dindigul, Tamil Nadu 624208 · +91 93425 53805 · surxtech@gmail.com",
 }
 
 const PALETTES = {
@@ -763,7 +793,7 @@ const FPT_CSS = `
 /* footer */
 .fpt-foot{margin:0 auto clamp(12px,2vw,24px);width:min(1180px,100% - 24px);border-radius:28px;background:var(--fpt-surface);padding:clamp(28px,4vw,44px)}
 .fpt-foot-top{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:24px}
-.fpt-foot h4{font-size:11px;font-weight:500;color:var(--fpt-muted);margin-bottom:10px}
+.fpt-foot h3,.fpt-foot h4{font-size:11px;font-weight:500;color:var(--fpt-muted);margin-bottom:10px}
 .fpt-foot li a,.fpt-foot li button{display:inline-block;font-size:12.5px;padding:3px 0;transition:opacity .2s,transform .2s}
 .fpt-foot li a:hover,.fpt-foot li button:hover{opacity:.6;transform:translateX(2px)}
 .fpt-foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(40px,7vw,90px);font-size:11px;color:var(--fpt-muted)}
@@ -900,6 +930,7 @@ function Pic({ shot: s, w, h, eager, className, style }: { shot: FptShot; w: num
         aria-hidden={s.alt ? undefined : true}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
+        {...(eager ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
         draggable={false}
         width={w}
         height={h}
@@ -997,7 +1028,7 @@ function Logo({ size = 26, className }: { size?: number; className?: string }) {
   return (
     <img
       src="/logo.png"
-      alt="surxtech logo"
+      alt="SURXTECH – Software Development Company Logo"
       width={size}
       height={size}
       className={"fpt-brand-logo " + (className || "")}
@@ -2580,7 +2611,7 @@ export default function FuelplateRecipesTemplate({
               }}>
                 ✦ Company Vision
               </div>
-              <h4 style={{ fontSize: 20, fontWeight: 700, color: "var(--fpt-ink)", margin: 0 }}>Vision</h4>
+              <h3 style={{ fontSize: 20, fontWeight: 700, color: "var(--fpt-ink)", margin: 0 }}>Vision</h3>
               <blockquote style={{
                 margin: 0,
                 fontSize: "clamp(16px, 1.4vw, 19px)",
@@ -2623,7 +2654,7 @@ export default function FuelplateRecipesTemplate({
               }}>
                 ✦ Company Mission
               </div>
-              <h4 style={{ fontSize: 20, fontWeight: 700, color: "var(--fpt-ink)", margin: 0 }}>Mission</h4>
+              <h3 style={{ fontSize: 20, fontWeight: 700, color: "var(--fpt-ink)", margin: 0 }}>Mission</h3>
               <div style={{ display: "grid", gap: 10 }}>
                 {[
                   "Deliver reliable and affordable software solutions.",
@@ -2816,7 +2847,7 @@ export default function FuelplateRecipesTemplate({
                   <div key={idx} className="fpt-intern-card">
                     {/* Visual Card Image Banner */}
                     <div className="fpt-intern-img-box">
-                      <img src={item.image} alt={item.title} loading="lazy" />
+                      <img src={item.image} alt={`${item.title} Internship — SURXTECH in Dindigul, Tamil Nadu`} width={640} height={360} loading="lazy" decoding="async" />
                       <div className="fpt-intern-overlay" />
                       <div className="fpt-intern-badge">
                         <span className="fpt-intern-track-tag">{item.track}</span>
@@ -3040,7 +3071,7 @@ export default function FuelplateRecipesTemplate({
                 <div key={idx} className="fpt-intern-card">
                   {/* Visual Card Image Banner */}
                   <div className="fpt-intern-img-box">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <img src={item.image} alt={`${item.title} — SURXTECH Software Development in Dindigul, Tamil Nadu`} width={640} height={360} loading="lazy" decoding="async" />
                     <div className="fpt-intern-overlay" />
                     <div className="fpt-intern-badge">
                       <span className="fpt-intern-track-tag">{item.category}</span>
@@ -3173,7 +3204,7 @@ export default function FuelplateRecipesTemplate({
             </div>
             <div className="fpt-cats">
               {categories.items.map((c) => (
-                <a key={c.name} className="fpt-cat" href={c.href || "#"} onClick={(e) => !c.href && e.preventDefault()} aria-label={c.name + ", " + c.count + " projects"}>
+                <a key={c.name} className="fpt-cat" href={c.href || "#service"} onClick={(e) => (scrollTo(c.href || "#service") || !c.href) && e.preventDefault()} aria-label={c.name + ", " + c.count + " projects"}>
                   <span className="fpt-cat-spin">
                     <Pic shot={c.image} w={260} h={260} />
                   </span>
@@ -3531,16 +3562,18 @@ export default function FuelplateRecipesTemplate({
             </div>
             {footer.columns.map((col) => (
               <div key={col.title}>
-                <h4>{col.title}</h4>
+                <h3>{col.title}</h3>
                 <ul>
                   {col.links.map((l) => (
                     <li key={l.label}>
                       <a
-                        href={l.href || "#"}
+                        href={l.href || "#service"}
                         onClick={(e) => {
                           if (l.label === "Contact Us" || l.label === "Contact" || l.href === "#contact") {
                             e.preventDefault()
                             openContact()
+                          } else if (l.href && l.href.startsWith("#")) {
+                            if (scrollTo(l.href)) e.preventDefault()
                           } else if (!l.href) {
                             e.preventDefault()
                           }
@@ -3559,7 +3592,15 @@ export default function FuelplateRecipesTemplate({
             <div>
               <span>&copy; {brand} {new Date().getFullYear()}</span>
               {footer.social.map((s) => (
-                <a key={s.label} href={s.href || "#"} onClick={(e) => !s.href && e.preventDefault()}>{s.label}</a>
+                <a
+                  key={s.label}
+                  href={s.href || "#contact"}
+                  target={s.href && s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href && s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={(e) => !s.href && e.preventDefault()}
+                >
+                  {s.label}
+                </a>
               ))}
             </div>
             <span>{footer.note}</span>

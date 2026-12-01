@@ -106,9 +106,9 @@ export default function App() {
           { label: "Contact", href: "#contact" },
         ]}
         hero={{
-          eyebrow: "✦ SURXTECH · Technology & Software Development Company",
+          eyebrow: "✦ SURXTECH · IT & Software Development Company in Dindigul",
           title: "SURXTECH\nCreative Design. Powerful Code.",
-          text: "We engineer modern digital solutions, enterprise software, and smart mobile apps for businesses, entrepreneurs, and students.",
+          text: "IT startup in Nilakottai, Dindigul, Tamil Nadu engineering modern business websites, enterprise software, mobile apps, CRM systems, and student projects.",
           cta: "Start Your Project →",
           image: {
             src: "/hero.jpg?v=3",
