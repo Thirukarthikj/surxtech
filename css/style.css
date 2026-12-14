@@ -127,8 +127,6 @@ button,input,textarea,select{font:inherit}
 .page-hero{padding:152px 0 70px;background:var(--soft)}
 .page-hero .page-title{max-width:880px}
 .page-hero p{max-width:600px;color:var(--muted);line-height:1.8;margin-top:22px}
-.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:20px;letter-spacing:.1em;text-transform:uppercase}
-.breadcrumb a:hover{color:var(--accent-dark)}
 .service-detail{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:65px 0;border-bottom:1px solid var(--line)}
 .service-detail:nth-child(even) .detail-image{order:2}
 .detail-image{height:420px}
